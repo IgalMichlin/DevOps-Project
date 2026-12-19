@@ -1,7 +1,9 @@
 # Books CRUD API — DevOps Project
 
+[![CI](https://github.com/IgalMichlin/DevOps-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/IgalMichlin/DevOps-Project/actions/workflows/ci.yml)
+
 End-to-end DevOps portfolio project based on [yuval.guide](https://www.yuval.guide/project/project-top/):
-a Python **FastAPI** CRUD API with a full **GitHub Actions** CI/CD pipeline, **Docker** containerization, security scanning (**Trivy**), **GHCR** image publishing, **Kubernetes** manifests, and **Terraform** for **AWS EKS**.
+a Python **FastAPI** CRUD API with a hardened **Docker** multi-stage build, **GitHub Actions** CI/CD pipeline, **Trivy** vulnerability scanning, **GHCR** publishing, **Kubernetes** manifests (with **HPA** & **Kustomize**), and **Terraform** for **AWS EKS**.
 
 ## Architecture
 
@@ -14,25 +16,29 @@ a Python **FastAPI** CRUD API with a full **GitHub Actions** CI/CD pipeline, **D
 - [04 — Kubernetes ו-Terraform](docs/04-k8s-and-terraform.md)
 - [05 — מדריך להדגמה חיה](docs/05-live-demo-guide.md)
 
+## Quick Start
+
+Run locally with Docker Compose:
+```bash
+docker compose up --build
+```
+
+Or using `Makefile`:
+```bash
+make install   # Install runtime + dev dependencies
+make check     # Run ruff, mypy, and pytest with coverage
+make docker-up # Build and run container on http://localhost:8000
+make k8s-apply # Deploy Deployment, Service, and HPA via Kustomize
+make tf-plan   # Preview AWS EKS infrastructure changes
+```
+
 ## Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health`, `/healthz` | Health check |
+| `GET` | `/health`, `/healthz` | Liveness & readiness health check |
 | `GET` | `/books` | List all books |
 | `GET` | `/books/{id}` | Get a book by ID |
 | `POST` | `/books` | Create a new book |
 | `PUT` | `/books/{id}` | Update an existing book |
 | `DELETE` | `/books/{id}` | Delete a book |
-
-## Local Setup
-
-```bash
-pip install -r requirements.txt -r requirements-dev.txt
-uvicorn app.main:app --reload
-```
-
-Run tests:
-```bash
-pytest --cov=app
-```

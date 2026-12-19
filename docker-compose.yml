@@ -1,0 +1,13 @@
+services:
+  books-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: books-api:latest
+    container_name: books-api
+    ports:
+      - "8000:8000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

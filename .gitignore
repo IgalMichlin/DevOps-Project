@@ -8,3 +8,11 @@ __pycache__/
 htmlcov/
 .env
 *.tar
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
